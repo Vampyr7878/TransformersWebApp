@@ -1,0 +1,589 @@
+﻿@page
+@model TransformersWebApp.Areas.Collection.Pages.IndexModel
+@{
+    ViewBag.Title = "Collection";
+}
+
+<div>
+    <div id="desktop" class="row">
+        <div class="row" style="width: 100%">
+            <div class="col-4" style="margin-bottom: 50px; display: flex">
+                <button id="filter" style="width: 50%; margin-right: 10px">Filter</button>
+                <button onclick="Clear()" style="width: 50%; margin-right:-10px">Clear</button>
+            </div>
+            <div class="col-4" style="margin-bottom: 50px; padding-left: 25px">
+                <table style="width: calc(100% + 20px)">
+                    <tr>
+                        <td style="width: 50%; text-align: center">Total amount of characters: @Model.Count</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-4" style="margin-bottom: 50px; padding-left: 35px">
+                <table style="width: calc(100% + 30px)">
+                    <tr>
+                        <td style="width: 50%; text-align: center">Total amount of actual figures: @Model.OnlyNormal</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div id="filterpanel" class="row d-none" style="width: 100%">
+            <div class="col-12" style="margin-top:-50px; margin-bottom: 50px">
+                <table style="width: calc(100% + 30px); table-layout: fixed">
+                    <tr>
+                        <td class="filter-cell1">Name:</td>
+                        <td class="filter-cell2">Faction:</td>
+                        <td class="filter-cell3">Year:</td>
+                    </tr>
+                    <tr>
+                        <td class="filter-cell1"><input id="name" style="width: 100%" /></td>
+                        <td class="filter-cell2">
+                            <select id="faction" style="width: 100%">
+                                <option value="any">Any</option>
+                                @foreach (var faction in Model.Factions.DistinctBy(f => f.Name))
+                                {
+                                    <option value="@faction.Name">@faction.Name</option>
+                                }
+                            </select>
+                        </td>
+                        <td class="filter-cell3">
+                            <table style="width: 100%; border-style: none">
+                                <tr>
+                                    <td>
+                                        <select id="yearfrom" style="width: 100%">
+                                            @for (int i = Model.Oldest; i <= Model.Newest; i++)
+                                            {
+                                                <option value="@i">@i</option>
+                                            }
+                                        </select>
+                                    </td>
+                                    <td style="text-align: center">-</td>
+                                    <td>
+                                        <select id="yearto" style="width: 100%">
+                                            @for (int i = Model.Oldest; i <= Model.Newest; i++)
+                                            {
+                                                <option value="@i">@i</option>
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="filter-cell1" colspan="2">Toyline:</td>
+                        <td class="filter-cell3"></td>
+                    </tr>
+                    <tr>
+                        <td class="filter-cell1" colspan="2" style="padding-right: 10px">
+                            <select id="toyline" style="width: 100%">
+                                <option value="0">Any</option>
+                                @foreach (var toyline in Model.Toylines.OrderBy(t => t.Name))
+                                {
+                                    <option value="@toyline.ID">@toyline.Name</option>
+                                }
+                            </select>
+                        </td>
+                        <td id="submit" class="filter-cell3"><button style="width: 100%">Submit</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="row" style="width: 100%; margin-bottom: 50px">
+            <table class="page-table">
+                <tr>
+                    <td><button@(Model.Page == 1 ? "" : " onclick=Page(1)") style="width: 100%">|<</button></td>
+                    <td><button@(Model.Page > 1 ? Html.Raw($" onclick=\"Page({Model.Page - 1})\"") : "") style="width: 100%"><<</button></td>
+                    @if (Model.Page == 1 || Model.Page == 2)
+                    {
+                        <td><button@(Model.Page == 1 ? " class=tab-button-active" : " onclick=Page(1)") style="width: 100%">1</button></td>
+                        <td><button@(Model.Page == 2 ? " class=tab-button-active" : " onclick=Page(2)") style="width: 100%">2</button></td>
+                        <td><button onclick="Page(3)" style="width: 100%">3</button></td>
+                        <td><button onclick="Page(4)" style="width: 100%">4</button></td>
+                        <td><button onclick="Page(5)" style="width: 100%">5</button></td>
+                    }
+                    else if (Model.Page == Model.LastPage || Model.Page == Model.LastPage - 1)
+                    {
+                        <td><button onclick="Page(@(Model.LastPage - 4))" style="width: 100%">@(Model.LastPage - 4)</button></td>
+                        <td><button onclick="Page(@(Model.LastPage - 3))" style="width: 100%">@(Model.LastPage - 3)</button></td>
+                        <td><button onclick="Page(@(Model.LastPage - 2))" style="width: 100%">@(Model.LastPage - 2)</button></td>
+                        <td><button@(Model.Page == Model.LastPage - 1 ? " class=tab-button-active" : $" onclick=Page({Model.LastPage - 1})") style="width: 100%">@(Model.LastPage - 1)</button></td>
+                        <td><button@(Model.Page == Model.LastPage ? " class=tab-button-active" : $" onclick=Page({Model.LastPage})") style="width: 100%">@Model.LastPage</button></td>
+                    }
+                    else
+                    {
+                        <td><button onclick="Page(@(Model.Page - 2))" style="width: 100%">@(Model.Page - 2)</button></td>
+                        <td><button onclick="Page(@(Model.Page - 1))" style="width: 100%">@(Model.Page - 1)</button></td>
+                        <td><button class="tab-button-active" style="width: 100%">@Model.Page</button></td>
+                        <td><button onclick="Page(@(Model.Page + 1))" style="width: 100%">@(Model.Page + 1)</button></td>
+                        <td><button onclick="Page(@(Model.Page + 2))" style="width: 100%">@(Model.Page + 2)</button></td>
+                    }
+                    <td><button@(Model.Page < Model.LastPage ? Html.Raw($" onclick=\"Page({Model.Page + 1})\"") : "") style="width: 100%">>></button></td>
+                    <td><button@(Model.Page == Model.LastPage ? "" : $" onclick=Page({Model.LastPage})") style="width: 100%">>|</button></td>
+                </tr>
+            </table>
+        </div>
+        <div class="row">
+            @foreach (var figure in Model.Figures)
+            {
+                <div class="card col-4" style="margin-bottom: 50px">
+                    <a href="/Collection/Figure?id=@figure.ID">
+                        <table style="background: black">
+                            <colgroup>
+                                <col style="width: 80px" />
+                                <col style="width: 80px" />
+                                <col style="width: 80px" />
+                                <col style="width: 80px" />
+                                <col style="width: 80px" />
+                            </colgroup>
+                            <tr>
+                                <td colspan="5" style="padding: 5%">
+                                    <img src="@Model.GetImage(figure.ID)" style="width: 100%" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td rowspan="3">
+                                    <img class="img-logo" height="60" src="@Model.Factions[figure.Faction - 1].Logo" />
+                                </td>
+                                <td colspan="4">
+                                    <div class="text-@Model.Factions[figure.Faction - 1].Name.ToLower() text-faction">@Model.Factions[figure.Faction - 1].Name</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4">
+                                    <div class="text-@Model.Factions[figure.Faction - 1].Name.ToLower() text-name">@figure.Name</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" height="24">
+                                    <div class="text-@Model.Factions[figure.Faction - 1].Name.ToLower()">@(figure.Subname == null ? " " : figure.Subname)</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="padding: 5%">
+                                    <div class="text-toyline">@Model.Toylines[figure.Toyline - 1].Name</div>
+                                </td>
+                                <td style="padding: 5%">
+                                    <div class="text-right">@figure.Year</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </a>
+                </div>
+            }
+            @if (Model.Figures.Count % 3 > 0)
+            {
+                <div class="card col-4" style="margin-bottom: 50px">
+                    <table style="background: black; border-style: none">
+                        <colgroup>
+                            <col style="width: 80px" />
+                            <col style="width: 80px" />
+                            <col style="width: 80px" />
+                            <col style="width: 80px" />
+                            <col style="width: 80px" />
+                        </colgroup>
+                        <tr><td colspan="5" style="padding: 5%"></td></tr>
+                        <tr><td rowspan="3"></td><td colspan="4"></td></tr>
+                        <tr><td colspan="4"></td></tr>
+                        <tr><td colspan="4" height="24"></td></tr>
+                        <tr><td colspan="4" style="padding: 5%"></td><td style="padding: 5%"></td></tr>
+                    </table>
+                </div>
+            }
+            @if (Model.Figures.Count % 3 == 1)
+            {
+                <div class="card col-4" style="margin-bottom: 50px">
+                    <table style="background: black; border-style: none">
+                        <colgroup>
+                            <col style="width: 80px" />
+                            <col style="width: 80px" />
+                            <col style="width: 80px" />
+                            <col style="width: 80px" />
+                            <col style="width: 80px" />
+                        </colgroup>
+                        <tr><td colspan="5" style="padding: 5%"></td></tr>
+                        <tr><td rowspan="3"></td><td colspan="4"></td></tr>
+                        <tr><td colspan="4"></td></tr>
+                        <tr><td colspan="4" height="24"></td></tr>
+                        <tr><td colspan="4" style="padding: 5%"></td><td style="padding: 5%"></td></tr>
+                    </table>
+                </div>
+            }
+        </div>
+        <div class="row" style="width: 100%">
+            <table class="page-table">
+                <tr>
+                    <td><button@(Model.Page == 1 ? "" : " onclick=Page(1)") style="width: 100%">|<</button></td>
+                    <td><button@(Model.Page > 1 ? Html.Raw($" onclick=\"Page({Model.Page - 1})\"") : "") style="width: 100%"><<</button></td>
+                    @if (Model.Page == 1 || Model.Page == 2)
+                    {
+                        <td><button@(Model.Page == 1 ? " class=tab-button-active" : " onclick=Page(1)") style="width: 100%">1</button></td>
+                        <td><button@(Model.Page == 2 ? " class=tab-button-active" : " onclick=Page(2)") style="width: 100%">2</button></td>
+                        <td><button onclick="Page(3)" style="width: 100%">3</button></td>
+                        <td><button onclick="Page(4)" style="width: 100%">4</button></td>
+                        <td><button onclick="Page(5)" style="width: 100%">5</button></td>
+                    }
+                    else if (Model.Page == Model.LastPage || Model.Page == Model.LastPage - 1)
+                    {
+                        <td><button onclick="Page(@(Model.LastPage - 4))" style="width: 100%">@(Model.LastPage - 4)</button></td>
+                        <td><button onclick="Page(@(Model.LastPage - 3))" style="width: 100%">@(Model.LastPage - 3)</button></td>
+                        <td><button onclick="Page(@(Model.LastPage - 2))" style="width: 100%">@(Model.LastPage - 2)</button></td>
+                        <td><button@(Model.Page == Model.LastPage - 1 ? " class=tab-button-active" : $" onclick=Page({Model.LastPage - 1})") style="width: 100%">@(Model.LastPage - 1)</button></td>
+                        <td><button@(Model.Page == Model.LastPage ? " class=tab-button-active" : $" onclick=Page({Model.LastPage})") style="width: 100%">@Model.LastPage</button></td>
+                    }
+                    else
+                    {
+                        <td><button onclick="Page(@(Model.Page - 2))" style="width: 100%">@(Model.Page - 2)</button></td>
+                        <td><button onclick="Page(@(Model.Page - 1))" style="width: 100%">@(Model.Page - 1)</button></td>
+                        <td><button class="tab-button-active" style="width: 100%">@Model.Page</button></td>
+                        <td><button onclick="Page(@(Model.Page + 1))" style="width: 100%">@(Model.Page + 1)</button></td>
+                        <td><button onclick="Page(@(Model.Page + 2))" style="width: 100%">@(Model.Page + 2)</button></td>
+                    }
+                    <td><button@(Model.Page < Model.LastPage ? Html.Raw($" onclick=\"Page({Model.Page + 1})\"") : "") style="width: 100%">>></button></td>
+                    <td><button@(Model.Page == Model.LastPage ? "" : $" onclick=Page({Model.LastPage})") style="width: 100%">>|</button></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div id="mobile">
+        <div id="vertical">
+            <div class="row">
+                <div class="col-12" style="margin-bottom: 20px; display: flex">
+                    <button onclick="FilterMobile()" style="width: 50%; margin-right: 10px">Filter</button>
+                    <button onclick="Clear()" style="width: 50%">Clear</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12" style="margin-bottom: 20px">
+                    <table style="width: 100%; border: none">
+                        <tr>
+                            <td style="width: 50%; text-align: center; border: 1px solid">Characters: @Model.Count</td>
+                            <td style="width: 50%; text-align: center; border: 1px solid">Actual figures: @Model.OnlyNormal</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="row" style="width: 100%; margin-bottom: 20px">
+                <table class="page-table-mobile">
+                    <tr>
+                        <td><button@(Model.Page == 1 ? "" : " onclick=Page(1)") style="width: 100%">|<</button></td>
+                        <td><button@(Model.Page > 1 ? Html.Raw($" onclick=\"Page({Model.Page - 1})\"") : "") style="width: 100%"><<</button></td>
+                        <td><button@(Model.Page < Model.LastPage ? Html.Raw($" onclick=\"Page({Model.Page + 1})\"") : "") style="width: 100%">>></button></td>
+                        <td><button@(Model.Page == Model.LastPage ? "" : $" onclick=Page({Model.LastPage})") style="width: 100%">>|</button></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="row">
+                @foreach (var figure in Model.Figures)
+                {
+                    <div class="card col-12" style="margin-bottom: 50px">
+                        <a href="/Collection/Figure?id=@figure.ID">
+                            <table style="background: black">
+                                <colgroup>
+                                    <col style="width: 80px" />
+                                    <col style="width: 80px" />
+                                    <col style="width: 80px" />
+                                    <col style="width: 80px" />
+                                    <col style="width: 80px" />
+                                </colgroup>
+                                <tr>
+                                    <td colspan="5" style="padding: 5%">
+                                        <img src="@Model.GetImage(figure.ID)" style="width: 100%" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3">
+                                        <img class="img-logo" height="60" src="@Model.Factions[figure.Faction - 1].Logo" />
+                                    </td>
+                                    <td colspan="4">
+                                        <div class="text-@Model.Factions[figure.Faction - 1].Name.ToLower() text-faction">@Model.Factions[figure.Faction - 1].Name</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="text-@Model.Factions[figure.Faction - 1].Name.ToLower() text-name">@figure.Name</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" height="24">
+                                        <div class="text-@Model.Factions[figure.Faction - 1].Name.ToLower()">@(figure.Subname == null ? " " : figure.Subname)</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 5%">
+                                        <div class="text-toyline">@Model.Toylines[figure.Toyline - 1].Name</div>
+                                    </td>
+                                    <td style="padding: 5%">
+                                        <div class="text-right">@figure.Year</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </a>
+                    </div>
+                }
+            </div>
+            <div class="row" style="width: 100%">
+                <table class="page-table-mobile">
+                    <tr>
+                        <td><button@(Model.Page == 1 ? "" : " onclick=Page(1)") style="width: 100%">|<</button></td>
+                        <td><button@(Model.Page > 1 ? Html.Raw($" onclick=\"Page({Model.Page - 1})\"") : "") style="width: 100%"><<</button></td>
+                        <td><button@(Model.Page < Model.LastPage ? Html.Raw($" onclick=\"Page({Model.Page + 1})\"") : "") style="width: 100%">>></button></td>
+                        <td><button@(Model.Page == Model.LastPage ? "" : $" onclick=Page({Model.LastPage})") style="width: 100%">>|</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div id="horizontal">
+            <div class="row">
+                <div class="col-6" style="margin-bottom: 20px; display: flex">
+                    <button onclick="FilterMobile()" style="width: 50%; margin-right: 10px">Filter</button>
+                    <button onclick="Clear()" style="width: 50%">Clear</button>
+                </div>
+                <div class="col-6" style="margin-bottom: 20px">
+                    <table style="width: 100%; border: none">
+                        <tr>
+                            <td style="width: 50%; text-align: center; border: 1px solid">Characters: @Model.Count</td>
+                            <td style="width: 50%; text-align: center; border: 1px solid">Actual figures: @Model.OnlyNormal</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="row" style="width: 100%; margin-bottom: 20px">
+                <table class="page-table-mobile">
+                    <tr>
+                        <td><button@(Model.Page == 1 ? "" : " onclick=Page(1)") style="width: 100%">|<</button></td>
+                        <td><button@(Model.Page > 1 ? Html.Raw($" onclick=\"Page({Model.Page - 1})\"") : "") style="width: 100%"><<</button></td>
+                        <td><button@(Model.Page < Model.LastPage ? Html.Raw($" onclick=\"Page({Model.Page + 1})\"") : "") style="width: 100%">>></button></td>
+                        <td><button@(Model.Page == Model.LastPage ? "" : $" onclick=Page({Model.LastPage})") style="width: 100%">>|</button></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="row">
+                @foreach (var figure in Model.Figures)
+                {
+                    <div class="card col-6" style="margin-bottom: 50px">
+                        <a href="/Collection/Figure?id=@figure.ID">
+                            <table style="background: black">
+                                <colgroup>
+                                    <col style="width: 80px" />
+                                    <col style="width: 80px" />
+                                    <col style="width: 80px" />
+                                    <col style="width: 80px" />
+                                    <col style="width: 80px" />
+                                </colgroup>
+                                <tr>
+                                    <td colspan="5" style="padding: 5%">
+                                        <img src="@Model.GetImage(figure.ID)" style="width: 100%" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3">
+                                        <img class="img-logo" height="60" src="@Model.Factions[figure.Faction - 1].Logo" />
+                                    </td>
+                                    <td colspan="4">
+                                        <div class="text-@Model.Factions[figure.Faction - 1].Name.ToLower() text-faction">@Model.Factions[figure.Faction - 1].Name</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="text-@Model.Factions[figure.Faction - 1].Name.ToLower() text-name">@figure.Name</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" height="24">
+                                        <div class="text-@Model.Factions[figure.Faction - 1].Name.ToLower()">@(figure.Subname == null ? " " : figure.Subname)</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="padding: 5%">
+                                        <div class="text-toyline">@Model.Toylines[figure.Toyline - 1].Name</div>
+                                    </td>
+                                    <td style="padding-right: 5%">
+                                        <div class="text-right">@figure.Year</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </a>
+                    </div>
+                }
+            </div>
+            <div class="row" style="width: 100%">
+                <table class="page-table-mobile">
+                    <tr>
+                        <td><button@(Model.Page == 1 ? "" : " onclick=Page(1)") style="width: 100%">|<</button></td>
+                        <td><button@(Model.Page > 1 ? Html.Raw($" onclick=\"Page({Model.Page - 1})\"") : "") style="width: 100%"><<</button></td>
+                        <td><button@(Model.Page < Model.LastPage ? Html.Raw($" onclick=\"Page({Model.Page + 1})\"") : "") style="width: 100%">>></button></td>
+                        <td><button@(Model.Page == Model.LastPage ? "" : $" onclick=Page({Model.LastPage})") style="width: 100%">>|</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    a {
+        color: white;
+    }
+
+        a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+    .card {
+        transform: scale(1);
+        background: transparent;
+    }
+
+        .card:hover {
+            transform: scale(1.1);
+        }
+
+    table {
+        border: solid 1px white;
+        border-collapse: collapse;
+    }
+
+    .img-logo {
+        margin-left: 10px;
+    }
+
+    .text-faction {
+        font-weight: bold;
+    }
+
+    .text-name {
+        font-weight: bold;
+        font-size: 15pt;
+    }
+
+    .text-toyline {
+        margin-right: -50px;
+    }
+
+    .tab-button-active {
+        background-color: dimgray;
+    }
+
+    .filter-cell1 {
+        padding: 10px 20px 10px 10px;
+    }
+
+    .filter-cell2 {
+        padding: 10px 10px 10px 10px;
+    }
+
+    .filter-cell3 {
+        padding: 10px 10px 10px 20px;
+    }
+
+    .page-table {
+        table-layout: fixed;
+        width: 100%;
+        margin-left: 15px;
+        margin-right: -15px;
+        border-style: hidden
+    }
+
+    .page-table td
+    {
+        padding: 5px;
+    }
+
+    .page-table-mobile {
+        table-layout: fixed;
+        width: 100%;
+        margin-left: 25px;
+        margin-right: -5px;
+        border-style: hidden
+    }
+
+    .page-table-mobile td
+    {
+        padding: 5px;
+    }
+
+    @@media (orientation: portrait) {
+        #horizontal {
+            display: none;
+        }
+    }
+
+    @@media (orientation: landscape) {
+        #vertical {
+            display: none;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        var filterpanel = false;
+        if (isMobile) {
+            $("#mobile").removeClass("d-none");
+            $("#desktop").addClass("d-none");
+        }
+        else {
+            $("#mobile").addClass("d-none");
+            $("#desktop").removeClass("d-none");
+        }
+        $("#name").val("@Model.Name");
+        $("#faction").val("@Model.Faction");
+        $("#yearfrom").val(@Model.YearFrom);
+        $("#yearto").val(@Model.YearTo);
+        $("#toyline").val(@Model.Toyline);
+        $("#filter").click(function () {
+            if (filterpanel) {
+                $("#filter").removeClass("tab-button-active");
+                $("#filterpanel").addClass("d-none");
+            }
+            else {
+                $("#filter").addClass("tab-button-active");
+                $("#filterpanel").removeClass("d-none");
+            }
+            filterpanel = !filterpanel;
+        });
+        function FilterMobile() {
+            var name = $("#name").val();
+            var faction = $("#faction").val();
+            var yearfrom = $("#yearfrom").val();
+            var yearto = $("#yearto").val();
+            var toyline = $("#toyline").val();
+            if (name === "" && faction === "any" && yearfrom == @Model.Oldest && yearto == @Model.Newest && toyline == 0) {
+                window.location.href = "/Collection/Filter";
+            }
+            else {
+                window.location.href = `/Collection/Filter?name=${name}&faction=${faction}&yearfrom=${yearfrom}&yearto=${yearto}&toyline=${toyline}`;
+            }
+        }
+        function Clear() {
+            window.location.href = "/Collection";
+        }
+        $("#submit").click(function () {
+            var name = $("#name").val();
+            var faction = $("#faction").val();
+            var yearfrom = $("#yearfrom").val();
+            var yearto = $("#yearto").val();
+            var toyline = $("#toyline").val();
+            if (name === "" && faction === "any" && yearfrom == @Model.Oldest && yearto == @Model.Newest && toyline == 0) {
+                window.location.href = "/Collection";
+            }
+            else {
+                window.location.href = `/Collection?name=${name}&faction=${faction}&yearfrom=${yearfrom}&yearto=${yearto}&toyline=${toyline}`;
+            }
+        });
+        function Page(value) {
+            var name = $("#name").val();
+            var faction = $("#faction").val();
+            var yearfrom = $("#yearfrom").val();
+            var yearto = $("#yearto").val();
+            var toyline = $("#toyline").val();
+            if (name === "" && faction === "any" && yearfrom == @Model.Oldest && yearto == @Model.Newest && toyline == 0) {
+                window.location.href = `/Collection?pg=${value}`;
+            }
+            else {
+                window.location.href = `/Collection?pg=${value}&name=${name}&faction=${faction}&yearfrom=${yearfrom}&yearto=${yearto}&toyline=${toyline}`;
+            }
+        }
+    </script>
+}

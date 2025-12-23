@@ -1,0 +1,267 @@
+﻿@page
+@model TransformersWebApp.Areas.Admin.Pages.CollectionModel
+@{
+    ViewData["Title"] = "Add Figure to Collection";
+}
+
+<div>
+    @if (Model.UserLogged)
+    {
+        <form>
+            <div class="row">
+                <div class="col-1 label">
+                    <label for="faction">Faction:</label>
+                </div>
+                <div class="col-3">
+                    <select id="faction">
+                        @foreach (var faction in Model.Factions)
+                        {
+                            if (string.IsNullOrEmpty(faction.Subname))
+                            {
+                                <option value="@faction.ID">@faction.Name</option>
+                            }
+                            else
+                            {
+                                <option value="@faction.ID">@(faction.Name) (@(faction.Subname))</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-1 label">
+                    <label for="name">Name:</label>
+                </div>
+                <div class="col-3">
+                    <input type="text" id="name" />
+                </div>
+                <div class="col-1 label">
+                    <label for="subname">Subname:</label>
+                </div>
+                <div class="col-3">
+                    <input type="text" id="subname" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-1 label">
+                    <label for="toyline">Toyline:</label>
+                </div>
+                <div class="col-3">
+                    <select id="toyline">
+                        @foreach (var toyline in Model.Toylines)
+                        {
+                            <option value="@toyline.ID">@toyline.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-1 label">
+                    <label for="year">Year:</label>
+                </div>
+                <div class="col-3 inpu">
+                    <input type="number" oninput="this.value = this.value.replace(/[^0-9]/g, '')" id="year" />
+                </div>
+                <div class="col-1 label">
+                    <label for="type">Type:</label>
+                </div>
+                <div class="col-3">
+                    <select id="type">
+                        <option value="0">Normal</option>
+                        <option value="1">Combiner</option>
+                        <option value="2">Headmaster</option>
+                    </select>
+                </div>
+            </div>
+            <div id="pictures" class="row">
+                <div class="col-4" style="margin-bottom: 50px">
+                    <table style="border: solid 1px white; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5% 5% 0 5%">
+                                Face
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5%">
+                                <img id="face" src="/images/Pictures/Drop.jpg" style="width: 100%" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-4" style="margin-bottom: 50px">
+                    <table style="border: solid 1px white; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5% 5% 0 5%">
+                                <input id="add" type="text" style="height: 21px; font-size: 10pt" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5%">
+                                <img src="/images/Pictures/Drop.jpg" style="width: 100%; opacity: 0.5" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="text-normal">Accessories:</div>
+            </div>
+            <br />
+            <div id="accessories" class="row">
+                <div class="col-4" style="margin-bottom: 50px">
+                    <table style="border: solid 1px white; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5% 5% 0 5%">
+                                <input id="acc" type="text" style="height: 21px; font-size: 10pt" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5%">
+                                <img src="/images/Pictures/Drop.jpg" style="width: 100%; opacity: 0.5" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-4">
+                    <input id="submit" type="button" value="Add" />
+                </div>
+            </div>
+        </form>
+    }
+</div>
+
+<style>
+    .label {
+        text-align: right;
+        margin-bottom: 15px
+    }
+
+    input {
+        width: 100%;
+    }
+
+    select {
+        width: 100%;
+    }
+
+    .text-normal {
+        font-size: 20pt;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $("#face").on("dragover", ImgDragOver);
+        $("#face").on("dragleave", ImgDragLeave);
+        $("#face").on("drop", ImgDrop);
+        $("#add").on("keydown", AddImage);
+        $("#acc").on("keydown", AddImage);
+        $("#submit").on("click", UploadImage);
+        function AddImage(e) {
+            if (e.key == "Enter") {
+                let id = $(e.target).val().replace(/\s+/g, '')
+                if (id === "") {
+                    return;
+                }
+                $(e.target).parent().parent().parent().parent().parent().before(`<div class="col-4" style="margin-bottom: 50px">
+                    <table style="border: solid 1px white; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5% 5% 0 5%">
+                                ${$(e.target).val()}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5%">
+                                <img id="${id}" src="/images/Pictures/Drop.jpg" style="width: 100%" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>`);
+                $(`#${id}`).parent().parent().parent().parent().parent().on("contextmenu", RemImage);
+                $(`#${id}`).on("dragover", ImgDragOver);
+                $(`#${id}`).on("dragleave", ImgDragLeave);
+                $(`#${id}`).on("drop", ImgDrop);
+                $(e.target).val("");
+            }
+        }
+        function RemImage(e) {
+            e.preventDefault();
+            $(e.currentTarget).remove();
+        }
+        function ImgDragOver(e) {
+            e.preventDefault();
+            $(e.target).css("border", "2px dashed #fff");
+        }
+        function ImgDragLeave(e) {
+            $(e.target).css("border", "none");
+        }
+        function ImgDrop(e) {
+            e.preventDefault();
+            $(e.target).css("border", "none");
+            const file = e.originalEvent.dataTransfer.files[0];
+            if (file && file.type.startsWith("image/")) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    $(e.target).attr("src", event.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+        function UploadImage() {
+            let faction = $("#faction").val();
+            let name = $("#name").val();
+            let subname = $("#subname").val();
+            let toyline = $("#toyline").val();
+            let year = $("#year").val();
+            let type = $("#type").val();
+            let pictures = [];
+            $("#pictures").children().find("img").each(function () {
+                pictures.push($(this).parent().parent().parent().children().first().children(0).first().text().trim());
+            });
+            let accessories = [];
+            $("#accessories").children().find("img").each(function () {
+                accessories.push($(this).parent().parent().parent().children().first().children(0).first().text().trim());
+            });
+            if (name === "" || year === "") {
+                return;
+            }
+            let ajax = [];
+            $("img").each(function () {
+                const data = {
+                    name: $(this).parent().parent().parent().children().first().children(0).first().text().trim(),
+                    image: $(this).attr("src")
+                };
+                let a = $.ajax({
+                    url: "/Admin/AddImage",
+                    type: "POST",
+                    contentType: "application/json",
+                    dataType: "text",
+                    data: JSON.stringify(data)
+                });
+                ajax.push(a);
+            });
+            $.when.apply($, ajax).done(function () {
+                const data = {
+                    faction: faction,
+                    name: name,
+                    subname: subname,
+                    toyline: toyline,
+                    year: year,
+                    type: type,
+                    pictures: pictures,
+                    accessories: accessories
+                };
+                $.ajax({
+                    url: "/Admin/AddFigure",
+                    type: "POST",
+                    contentType: "application/json",
+                    dataType: "text",
+                    data: JSON.stringify(data),
+                    success: function () {
+                        window.location.href = "/Admin"
+                    }
+                });
+            });
+        }
+    </script>
+}

@@ -1,0 +1,34 @@
+﻿@page
+@model TransformersWebApp.Areas.Login.Pages.IndexModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div>
+    @if (!Model.UserLogged)
+    {
+        <form method="post">
+            <div class="row">
+                <div class="col-3" style="text-align: right">
+                    <label for="login">Login: </label>
+                </div>
+                <div class="col-3">
+                    <input name="login" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3" style="text-align: right">
+                    <label for="password">Password: </label>
+                </div>
+                <div class="col-3">
+                    <input name="password" type="password" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6" style="text-align: center">
+                    <input id="submit" type="submit" value="Login" style="width: 100px" />
+                </div>
+            </div>
+        </form>
+    }
+</div>

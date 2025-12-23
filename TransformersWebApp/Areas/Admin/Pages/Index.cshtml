@@ -1,0 +1,18 @@
+﻿@page
+@model TransformersWebApp.Areas.Admin.Pages.IndexModel
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<div>
+    @if (Model.UserLogged)
+    {
+        <div class="row">
+            <div class="col-6">
+                <ul>
+                    <li><a href="/Admin/Collection" style="color: white">Add Figure to Collection</a></li>
+                </ul>
+            </div>
+        </div>
+    }
+</div>

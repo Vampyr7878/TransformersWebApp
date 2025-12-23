@@ -1,0 +1,245 @@
+﻿@page
+@model TransformersWebApp.Areas.Collection.Pages.FilterModel
+@{
+    ViewBag.Title = "Filter";
+}
+
+<div>
+    <div id="desktop" class="row">
+    </div>
+    <div id="mobile">
+        <div id="vertical">
+            <div id="filterpanel" class="row">
+                <div class="col-12">
+                    <table style="width: 100%">
+                        <tr>
+                            <td class="filter-cell1">Name:</td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell1"><input id="nameVertical" style="width: 100%" /></td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell1">Faction:</td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell1">
+                                <select id="factionVertical" style="width: 100%">
+                                    <option value="any">Any</option>
+                                    @foreach (var faction in Model.Factions.DistinctBy(f => f.Name))
+                                    {
+                                        <option value="@faction.Name">@faction.Name</option>
+                                    }
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell1">Year:</td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell1">
+                                <table style="width: 100%; border-style: none">
+                                    <tr>
+                                        <td>
+                                            <select id="yearfromVertical" style="width: 100%">
+                                                @for (int i = Model.Oldest; i <= Model.Newest; i++)
+                                                {
+                                                    <option value="@i">@i</option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td style="text-align: center">-</td>
+                                        <td>
+                                            <select id="yeartoVertical" style="width: 100%">
+                                                @for (int i = Model.Oldest; i <= Model.Newest; i++)
+                                                {
+                                                    <option value="@i">@i</option>
+                                                }
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell1">Toyline:</td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell1">
+                                <select id="toylineVertical" style="width: 100%">
+                                    <option value="0">Any</option>
+                                    @foreach (var toyline in Model.Toylines.OrderBy(t => t.Name))
+                                    {
+                                        <option value="@toyline.ID">@toyline.Name</option>
+                                    }
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <table style="width: 100%; border-style: none">
+                                    <tr>
+                                        <td id="submitVertical" class="filter-cell2"><button style="width: 100%">Submit</button></td>
+                                        <td onclick="Back()" class="filter-cell2"><button style="width: 100%">Back</button></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="horizontal">
+            <div id="filterpanel" class="row">
+                <div class="col-12">
+                    <table style="width: 100%">
+                        <tr>
+                            <td class="filter-cell2">Name:</td>
+                            <td class="filter-cell2">Faction:</td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell2"><input id="nameHorizontal" style="width: 100%" /></td>
+                            <td class="filter-cell2">
+                                <select id="factionHorizontal" style="width: 100%">
+                                    <option value="any">Any</option>
+                                    @foreach (var faction in Model.Factions.DistinctBy(f => f.Name))
+                                    {
+                                        <option value="@faction.Name">@faction.Name</option>
+                                    }
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell2">Year:</td>
+                            <td class="filter-cell2" colspan="2">Toyline:</td>
+                        </tr>
+                        <tr>
+                            <td class="filter-cell2">
+                                <table style="width: 100%; border-style: none">
+                                    <tr>
+                                        <td>
+                                            <select id="yearfromHorizontal" style="width: 100%">
+                                                @for (int i = Model.Oldest; i <= Model.Newest; i++)
+                                                {
+                                                    <option value="@i">@i</option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td style="text-align: center">-</td>
+                                        <td>
+                                            <select id="yeartoHorizontal" style="width: 100%">
+                                                @for (int i = Model.Oldest; i <= Model.Newest; i++)
+                                                {
+                                                    <option value="@i">@i</option>
+                                                }
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td class="filter-cell2">
+                                <select id="toylineHorizontal" style="width: 100%">
+                                    <option value="0">Any</option>
+                                    @foreach (var toyline in Model.Toylines.OrderBy(t => t.Name))
+                                    {
+                                        <option value="@toyline.ID">@toyline.Name</option>
+                                    }
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <table style="width: 100%; border-style: none">
+                                    <tr>
+                                        <td id="submitHorizontal" class="filter-cell2"><button style="width: 100%">Submit</button></td>
+                                        <td onclick="Back()" class="filter-cell2"><button style="width: 100%">Back</button></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    table {
+        border-collapse: collapse;
+    }
+
+    .filter-cell1 {
+        padding: 10px 0px 10px 10px;
+        width: 100%;
+    }
+
+    .filter-cell2 {
+        padding: 10px 00px 10px 10px;
+        width: 50%
+    }
+
+    @@media (orientation: portrait) {
+        #horizontal {
+            display: none;
+        }
+    }
+
+    @@media (orientation: landscape) {
+        #vertical {
+            display: none;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        var filterpanel = false;
+        if (isMobile) {
+            $("#mobile").removeClass("d-none");
+            $("#desktop").addClass("d-none");
+        }
+        else {
+            $("#mobile").addClass("d-none");
+            $("#desktop").removeClass("d-none");
+        }
+        $("#nameVertical").val("@Model.Name");
+        $("#factionVertical").val("@Model.Faction");
+        $("#yearfromVertical").val(@Model.YearFrom);
+        $("#yeartoVertical").val(@Model.YearTo);
+        $("#toylineVertical").val(@Model.Toyline);
+        $("#nameHorizontal").val("@Model.Name");
+        $("#factionHorizontal").val("@Model.Faction");
+        $("#yearfromHorizontal").val(@Model.YearFrom);
+        $("#yeartoHorizontal").val(@Model.YearTo);
+        $("#toylineHorizontal").val(@Model.Toyline);
+        $("#submitVertical").click(function () {
+            var name = $("#nameVertical").val();
+            var faction = $("#factionVertical").val();
+            var yearfrom = $("#yearfromVertical").val();
+            var yearto = $("#yeartoVertical").val();
+            var toyline = $("#toylineVertical").val();
+            if (name === "" && faction === "any" && yearfrom == @Model.Oldest && yearto == @Model.Newest && toyline == 0) {
+                window.location.href = "/Collection";
+            }
+            else {
+                window.location.href = `/Collection?name=${name}&faction=${faction}&yearfrom=${yearfrom}&yearto=${yearto}&toyline=${toyline}`;
+            }
+        });
+        $("#submitHorizontal").click(function () {
+            var name = $("#nameHorizontal").val();
+            var faction = $("#factionHorizontal").val();
+            var yearfrom = $("#yearfromHorizontal").val();
+            var yearto = $("#yeartoHorizontal").val();
+            var toyline = $("#toylineHorizontal").val();
+            if (name === "" && faction === "any" && yearfrom == @Model.Oldest && yearto == @Model.Newest && toyline == 0) {
+                window.location.href = "/Collection";
+            }
+            else {
+                window.location.href = `/Collection?name=${name}&faction=${faction}&yearfrom=${yearfrom}&yearto=${yearto}&toyline=${toyline}`;
+            }
+        });
+        function Back() {
+            window.history.back();
+        }
+    </script>
+}

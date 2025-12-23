@@ -1,0 +1,186 @@
+﻿@page
+@model TransformersWebApp.Areas.Checklists.Pages.ToylineModel
+@{
+    ViewBag.Title = Model.Toyline.Name;
+}
+
+<div>
+    <div id="desktop">
+        @foreach (var checklist in Model.Checklist)
+        {
+            <div class="row" style="margin-bottom: 10px">
+                <h3>@Model.Groups[checklist[0].Group - 1].Name</h3>
+            </div>
+            <div class="row">
+                @foreach (var figure in checklist)
+                {
+                    <div class="col-2" style="margin-bottom: 20px">
+                        <table>
+                            <tr>
+                                <td style="text-align: center; width: 100px">
+                                    <img @(figure.Want ? "" : "class=not-want") src="/images/Checklists/@figure.Picture" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center; width: 100px">
+                                    @if (Model.UserLogged)
+                                    {
+                                        <input name="@figure.ID" class="check" type="checkbox" @(figure.Have ? "checked" : "")/>
+                                    }
+                                    else
+                                    {
+                                        <img src="/images/@(figure.Have ? "have" : figure.Want ? "want" : "not").png" style="width: 20px; height: 20px" />
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: center; width: 150px">
+                                    @(string.IsNullOrEmpty(figure.Subname) ? figure.Name : $"{figure.Name} ({figure.Subname})")
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+    <div id="mobile">
+        <div id="vertical">
+            @foreach (var checklist in Model.Checklist)
+            {
+                <div class="row" style="margin-left: 15px; margin-bottom: 10px">
+                    <h3>@Model.Groups[checklist[0].Group - 1].Name</h3>
+                </div>
+                <div class="row">
+                    @foreach (var figure in checklist)
+                    {
+                        <div class="col-6" style="margin-bottom: 20px">
+                            <table>
+                                <tr>
+                                    <td style="text-align: center; width: 100px">
+                                        <img @(figure.Want ? "" : "class=not-want") src="/images/Checklists/@figure.Picture" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; width: 100px">
+                                        <img src="/images/@(figure.Have ? "have" : figure.Want ? "want" : "not").png" style="width: 20px; height: 20px" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; width: 150px">
+                                        @(string.IsNullOrEmpty(figure.Subname) ? figure.Name : $"{figure.Name} ({figure.Subname})")
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        <div id="horizontal">
+            @foreach (var checklist in Model.Checklist)
+            {
+                <div class="row" style="margin-left: 15px; margin-bottom: 10px">
+                    <h3>@Model.Groups[checklist[0].Group - 1].Name</h3>
+                </div>
+                <div class="row">
+                    @foreach (var figure in checklist)
+                    {
+                        <div class="col-3" style="margin-bottom: 20px">
+                            <table>
+                                <tr>
+                                    <td style="text-align: center; width: 100px">
+                                        <img @(figure.Want ? "" : "class=not-want") src="/images/Checklists/@figure.Picture" style="width: 100px" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; width: 100px">
+                                        <img src="/images/@(figure.Have ? "have" : figure.Want ? "want" : "not").png" style="width: 20px; height: 20px" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: center; width: 150px">
+                                        @(string.IsNullOrEmpty(figure.Subname) ? figure.Name : $"{figure.Name} ({figure.Subname})")
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .not-want {
+        filter: grayscale(100%)
+    }
+
+    @@media (orientation: portrait) {
+        #horizontal {
+            display: none;
+        }
+    }
+
+    @@media (orientation: landscape) {
+        #vertical {
+            display: none;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        if (isMobile) {
+            $("#mobile").removeClass("d-none");
+            $("#desktop").addClass("d-none");
+        }
+        else {
+            $("#mobile").addClass("d-none");
+            $("#desktop").removeClass("d-none");
+        }
+        $(".check").on("click", function (e) {
+            let fig = $(e.target).parent().parent().parent().children().first().children().first().children().first();
+            if (fig.hasClass("not-want")) {
+                $(e.target).prop("checked", false);
+            }
+            else {
+                $(e.target).prop("checked");
+                const data = {
+                    figure: $(e.target).prop("name"),
+                    value: $(e.target).prop("checked")
+                };
+                $.ajax({
+                    url: "/Admin/HaveFigure",
+                    type: "POST",
+                    contentType: "application/json",
+                    dataType: "text",
+                    data: JSON.stringify(data)
+                });
+            }
+        });
+        $(".check").on("contextmenu", function (e) {
+            e.preventDefault();
+            let fig = $(e.target).parent().parent().parent().children().first().children().first().children().first();
+            if (fig.hasClass("not-want")) {
+                fig.removeClass("not-want");
+            }
+            else {
+                fig.addClass("not-want");
+                $(e.target).prop("checked", false);
+            }
+            const data = {
+                figure: $(e.target).prop("name"),
+                value: !fig.hasClass("not-want")
+            };
+            $.ajax({
+                url: "/Admin/WantFigure",
+                type: "POST",
+                contentType: "application/json",
+                dataType: "text",
+                data: JSON.stringify(data)
+            });
+        });
+    </script>
+}

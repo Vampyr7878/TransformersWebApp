@@ -1,0 +1,235 @@
+﻿@page
+@model TransformersWebApp.Areas.TechSpecs.Pages.CharacterModel
+@{
+    ViewBag.Title = Model.Character.Name;
+}
+
+<link href="http://fonts.cdnfonts.com/css/seven-segment" rel="stylesheet">
+<div>
+    <table>
+        <colgroup>
+            <col style="width: 80px" />
+            <col style="width: 80px" />
+            <col style="width: 80px" />
+            <col style="width: 80px" />
+            <col style="width: 80px" />
+        </colgroup>
+        <tr>
+            <td class="background-main" rowspan="16" colspan="4">
+                <img class="image-main" src="/images/TechSpecs/@Model.Character.Image"/>
+            </td>
+            <td class="background-main">
+                <div class="text-main">STRENGTH</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-spec">
+                <div class="text-spec">@Model.PrintStat(Model.Character.Strength)</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-main">
+                <div class="text-main">INTELLIGENCE</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-spec">
+                <div class="text-spec">@Model.PrintStat(Model.Character.Intelligence)</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-main">
+                <div class="text-main">SPEED</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-spec">
+                <div class="text-spec">@Model.PrintStat(Model.Character.Speed)</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-main">
+                <div class="text-main">ENDURANCE</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-spec">
+                <div class="text-spec">@Model.PrintStat(Model.Character.Endurance)</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-main">
+                <div class="text-main">RANK</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-spec">
+                <div class="text-spec">@Model.PrintStat(Model.Character.Rank)</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-main">
+                <div class="text-main">COURAGE</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-spec">
+                <div class="text-spec">@Model.PrintStat(Model.Character.Courage)</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-main">
+                <div class="text-main">FIREPOWER</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-spec">
+                <div class="text-spec">@Model.PrintStat(Model.Character.Firepower)</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-main">
+                <div class="text-main">SKILL</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-spec">
+                <div class="text-spec">@Model.PrintStat(Model.Character.Skill)</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-main" colspan="5" height="10"></td>
+        </tr>
+        <tr>
+            <td class="separator-@Model.Character.Faction.ToLower()" colspan="5" height="10"></td>
+        </tr>
+        <tr>
+            <td class="background-@Model.Character.Faction.ToLower()" rowspan="3" style="max-width: 100px;">
+                <img class="img-logo" height="64" src="@Model.Character.Logo" />
+            </td>
+            <td class="background-@Model.Character.Faction.ToLower()" colspan="4">
+                <div class="text-@Model.Character.Faction.ToLower() text-faction">@Model.Character.Faction.ToUpper()</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-@Model.Character.Faction.ToLower()" colspan="4">
+                <div class="text-name">@Model.Character.Name.ToUpper()</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-@Model.Character.Faction.ToLower()" colspan="4">
+                <div class="text-normal">FUNCTION: @Model.Character.Function.ToUpper()</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="background-@Model.Character.Faction.ToLower()" colspan="5">
+                <div class="text-normal">@Model.Character.Bio</div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<style>
+    @@import url('http://fonts.cdnfonts.com/css/seven-segment');
+
+    table {
+        border: solid 1px white;
+        border-collapse: collapse;
+    }
+
+    .image-main {
+        border: solid 5px #52524a;
+        border-radius: 10px;
+        display: block;
+        margin: auto;
+    }
+
+    .text-main {
+        color: white;
+        font-size: 10pt;
+        text-align: center;
+    }
+
+    .text-spec {
+        color: black;
+        font-family: 'Seven Segment', sans-serif;
+        text-align: center;
+    }
+
+    .img-logo {
+        margin-top: 6px;
+        margin-left: 6px;
+    }
+
+    .text-faction {
+        font-weight: bold;
+        font-size: 12pt;
+        margin: 2px;
+    }
+
+    .text-name {
+        color: black;
+        font-weight: bold;
+        font-size: 15pt;
+        margin: -10px 2px;
+    }
+
+    .text-normal {
+        color: black;
+        font-size: 10pt;
+        margin: 2px;
+        text-align: justify;
+        text-justify: inter-word;
+    }
+
+    .background-main {
+        background-color: black;
+    }
+
+    .background-spec {
+        background-color: black;
+        background-image: url(/images/TechSpecs/SpecBlock.png);
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .separator-autobot {
+        background-color: red;
+    }
+
+    .separator-decepticon {
+        background-color: blueviolet;
+    }
+
+    .separator-maximal {
+        background-color: lawngreen;
+    }
+
+    .separator-predacon {
+        background-color: mediumpurple;
+    }
+
+    .separator-blendtron {
+        background-color: cornflowerblue;
+    }
+
+    .background-autobot {
+        background-color: lime;
+    }
+
+    .background-decepticon {
+        background-color: goldenrod;
+    }
+
+    .background-maximal {
+        background-color: fuchsia;
+    }
+
+    .background-predacon {
+        background-color: burlywood;
+    }
+
+    .background-blendtron {
+        background-color: darksalmon;
+    }
+</style>

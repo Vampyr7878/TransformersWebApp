@@ -1,0 +1,280 @@
+﻿@page
+@model TransformersWebApp.Areas.Collection.Pages.FigureModel
+@{
+    ViewBag.Title = Model.Figure.Name;
+}
+
+<div>
+    <div id="desktop">
+        <div class="row">
+            <table style="width: 100%">
+                <colgroup>
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                </colgroup>
+                <tr>
+                    <td colspan="2" rowspan="3">
+                        <img src="@Model.Figure.Logo" />
+                    </td>
+                    <td colspan="8">
+                        <div class="text-faction text-@Model.Figure.Faction.ToLower()">@Model.Figure.Faction</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="8">
+                        <div class="text-name text-@Model.Figure.Faction.ToLower()">@Model.Figure.Name</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3">
+                        <div class="text-normal text-@Model.Figure.Faction.ToLower()">@Model.Figure.Subname</div>
+                    </td>
+                    <td colspan="4">
+                        <div class="text-normal text-right">@Model.Figure.Toyline</div>
+                    </td>
+                    <td>
+                        <div class="text-normal text-right">@Model.Figure.Year</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <br />
+        <div class="row">
+            @foreach (var picture in Model.Pictures)
+            {
+                <div class="col-4" style="margin-bottom: 50px">
+                    <table style="border: solid 1px white; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5% 5% 0 5%">
+                                @picture.Description
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5%">
+                                <img class="thumb" src="@Model.GetImage(picture.Image)" style="width: 100%" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            }
+        </div>
+        <br />
+        <div class="row">
+            <div class="text-normal">@(Model.Accessories.Count > 0 ? "Accessories:" : "")</div>
+        </div>
+        <br />
+        <div class="row">
+            @foreach (var accessory in Model.Accessories)
+            {
+                <div class="col-4" style="margin-bottom: 50px">
+                    <table style="border: solid 1px white; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5% 5% 0 5%">
+                                @if (accessory.Link == null)
+                                {
+                                    @accessory.Name
+                                }
+                                else
+                                {
+                                    <a href="/Collection/Figure?id=@accessory.Link">@accessory.Name</a>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5%">
+                                <img class="thumb @(accessory.Have ? "" : "not-")have" src="@Model.GetImage(accessory.Picture)" style="width: 100%" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            }
+        </div>
+        <div id="preview" class="d-none" style="position: fixed; top: 60px; border: solid 1px white; padding: 10px; background: black; z-index: 100;">
+            <img style="height: 100%">
+            <div id="close" style="position: absolute; top: -10px; right: 10px; font-size: 25pt; cursor: pointer; transform: scale(1, 0.7); user-select: none;">x</div>
+            <div id="prev" style="position: absolute; left: -60px; font-size: 200pt; cursor: pointer; transform: scale(0.3, 1); user-select: none;"><</div>
+            <div id="next" style="position: absolute; right: -60px; font-size: 200pt; cursor: pointer; transform: scale(0.3, 1); user-select: none;">></div>
+        </div>
+    </div>
+    <div id="mobile">
+        <div class="row" style="margin: 0">
+            <table style="width: 100%">
+                <colgroup>
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                    <col style="width: 10%" />
+                </colgroup>
+                <tr>
+                    <td colspan="2">
+                        <img src="@Model.Figure.Logo" style="width: 100%" />
+                    </td>
+                    <td colspan="8">
+                        <div class="text-faction text-@Model.Figure.Faction.ToLower()" style="word-break: break-word">@Model.Figure.Faction</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="10">
+                        <div class="text-name text-@Model.Figure.Faction.ToLower()" style="word-break: break-word">@Model.Figure.Name</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="10">
+                        <div class="text-normal text-@Model.Figure.Faction.ToLower()" style="word-break: break-word">@Model.Figure.Subname</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="7">
+                        <div class="text-normal">@Model.Figure.Toyline</div>
+                    </td>
+                    <td colspan="3">
+                        <div class="text-normal text-right">@Model.Figure.Year</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <br />
+        <div class="row">
+            @foreach (var picture in Model.Pictures)
+            {
+                <div class="col-12" style="margin-bottom: 50px">
+                    <table style="border: solid 1px white; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5% 5% 0 5%">
+                                @picture.Description
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5%">
+                                <img src="@Model.GetImage(picture.Image)" style="width: 100%" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            }
+        </div>
+        <br />
+        <div class="row">
+            <div class="text-normal">@(Model.Accessories.Count > 0 ? "Accessories:" : "")</div>
+        </div>
+        <br />
+        <div class="row">
+            @foreach (var accessory in Model.Accessories)
+            {
+                <div class="col-12" style="margin-bottom: 50px">
+                    <table style="border: solid 1px white; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5% 5% 0 5%">
+                                @accessory.Name
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5%">
+                                <img class="@(accessory.Have ? "" : "not-")have" src="@Model.GetImage(accessory.Picture)" style="width: 100%" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    a {
+        color: white;
+    }
+
+        a:hover {
+            color: white;
+        }
+
+    .thumb {
+        transform: scale(1);
+        cursor: pointer;
+    }
+
+    .thumb:hover {
+        transform: scale(1.1);
+    }
+
+    .not-have {
+        filter: grayscale(100%)
+    }
+
+    .text-faction {
+        font-weight: bold;
+        font-size: 30pt
+    }
+
+    .text-name {
+        font-weight: bold;
+        font-size: 40pt;
+    }
+
+    .text-normal {
+        font-size: 20pt;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        var images = [];
+        var image = 0;
+        if (isMobile) {
+            $("#mobile").removeClass("d-none");
+            $("#desktop").addClass("d-none");
+        }
+        else {
+            $("#mobile").addClass("d-none");
+            $("#desktop").removeClass("d-none");
+        }
+        $(".thumb").each(function (index, element) {
+            images.push($(element).attr("src"));
+        });
+        $(".thumb").click(function (e) {
+            $("#preview").removeClass("d-none");
+            var src = $(e.target).attr("src");
+            var height = $(window).height() - 60;
+            var left = ($(window).width() - height) / 2;
+            image = images.findIndex(function (element) { return element == src; });
+            $("#preview").css("height", height);
+            $("#preview").css("left", left);
+            $("#preview").find("img").attr("src", src);
+            var top = ($("#preview").height() - $("#prev").height()) / 2;
+            $("#prev").css("top", top);
+            $("#next").css("top", top);
+        });
+        $("#close").click(function () {
+            $("#preview").addClass("d-none");
+        });
+        $("#next").click(function () {
+            image++;
+            if (image >= images.length) {
+                image = 0;
+            }
+            $("#preview").find("img").attr("src", images[image]);
+        });
+        $("#prev").click(function () {
+            image--;
+            if (image < 0) {
+                image = images.length - 1;
+            }
+            $("#preview").find("img").attr("src", images[image]);
+        });
+    </script>
+} 

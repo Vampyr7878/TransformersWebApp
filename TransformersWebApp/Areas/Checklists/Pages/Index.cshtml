@@ -1,0 +1,125 @@
+﻿@page
+@model TransformersWebApp.Areas.Checklists.Pages.IndexModel
+@{
+    ViewBag.Title = "Checklists";
+}
+
+<div>
+    <div id="desktop">
+        <div class="row">
+            @foreach (var toyline in Model.Toylines)
+            {
+                <div class="card col-4" style="margin-bottom: 50px">
+                    <a href="/Checklists/Toyline?id=@toyline.ID">
+                        <table style="background: black">
+                            <tr style="height: 200px">
+                                <td style="padding: 5%; background: white">
+                                    <img src="images/@toyline.Image" style="width: 100%" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5%; text-align: center">
+                                    @toyline.Name
+                                </td>
+                            </tr>
+                        </table>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+    <div id="mobile">
+        <div id="vertical" class="row">
+            @foreach (var toyline in Model.Toylines)
+            {
+                <div class="card col-12" style="margin-bottom: 50px">
+                    <a href="/Checklists/Toyline?id=@toyline.ID">
+                        <table style="background: black">
+                            <tr style="height: 200px">
+                                <td style="padding: 5%; background: white">
+                                    <img src="images/@toyline.Image" style="width: 100%" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5%; text-align: center">
+                                    @toyline.Name
+                                </td>
+                            </tr>
+                        </table>
+                    </a>
+                </div>
+            }
+        </div>
+        <div id="horizontal" class="row">
+            @foreach (var toyline in Model.Toylines)
+            {
+                <div class="card col-6" style="margin-bottom: 50px">
+                    <a href="/Checklists/Toyline?id=@toyline.ID">
+                        <table style="background: black">
+                            <tr style="height: 200px">
+                                <td style="padding: 5%; background: white">
+                                    <img src="images/@toyline.Image" style="width: 100%" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5%; text-align: center">
+                                    @toyline.Name
+                                </td>
+                            </tr>
+                        </table>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    a {
+        color: white;
+    }
+
+        a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+    .card {
+        transform: scale(1);
+        background: transparent;
+    }
+
+        .card:hover {
+            transform: scale(1.1);
+        }
+
+    table {
+        border: solid 1px white;
+        border-collapse: collapse;
+    }
+
+    @@media (orientation: portrait) {
+        #horizontal {
+            display: none;
+        }
+    }
+
+    @@media (orientation: landscape) {
+        #vertical {
+            display: none;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        if (isMobile) {
+            $("#mobile").removeClass("d-none");
+            $("#desktop").addClass("d-none");
+        }
+        else {
+            $("#mobile").addClass("d-none");
+            $("#desktop").removeClass("d-none");
+        }
+    </script>
+}

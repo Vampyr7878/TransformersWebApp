@@ -1,0 +1,94 @@
+﻿@page
+@model TransformersWebApp.Areas.TechSpecs.Pages.IndexModel
+@{
+    ViewBag.Title = "Tech Specs";
+}
+
+<div>
+    <div id="desktop">
+        <ul style="column-count: 3">
+            @foreach (var character in Model.Characters)
+            {
+                <li class="li-@Model.Factions[character.Faction - 1].Name.ToLower()">
+                    <img height="16" src="@Model.Factions[character.Faction - 1].Logo" />
+                    <a href="/TechSpecs/Character?id=@character.ID">@character.Name</a>
+                </li>
+            }
+        </ul>
+    </div>
+    <div id="mobile">
+        <div id="vertical">
+            <ul style="column-count: 1">
+                @foreach (var character in Model.Characters)
+                {
+                    <li class="li-@Model.Factions[character.Faction - 1].Name.ToLower()">
+                        <img height="16" src="@Model.Factions[character.Faction - 1].Logo" />
+                        <a href="/TechSpecs/Character?id=@character.ID">@character.Name</a>
+                    </li>
+                }
+            </ul>
+        </div>
+        <div id="horizontal">
+            <ul style="column-count: 2">
+                @foreach (var character in Model.Characters)
+                {
+                    <li class="li-@Model.Factions[character.Faction - 1].Name.ToLower()">
+                        <img height="16" src="@Model.Factions[character.Faction - 1].Logo" />
+                        <a href="/TechSpecs/Character?id=@character.ID">@character.Name</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+    a {
+        color: inherit;
+    }
+
+    .li-autobot a:hover {
+        color: darkred;
+    }
+
+    .li-decepticon a:hover {
+        color: slateblue;
+    }
+
+    .li-maximal a:hover {
+        color: green;
+    }
+
+    .li-predacon a:hover {
+        color: rebeccapurple;
+    }
+
+    .li-blendtron a:hover {
+        color: royalblue;
+    }
+
+    @@media (orientation: portrait) {
+        #horizontal {
+            display: none;
+        }
+    }
+
+    @@media (orientation: landscape) {
+        #vertical {
+            display: none;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        if (isMobile) {
+            $("#mobile").removeClass("d-none");
+            $("#desktop").addClass("d-none");
+        }
+        else {
+            $("#mobile").addClass("d-none");
+            $("#desktop").removeClass("d-none");
+        }
+    </script>
+}
