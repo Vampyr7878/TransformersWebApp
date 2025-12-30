@@ -35,6 +35,7 @@ namespace TransformersWebApp.Areas.TechSpecs.Pages
                     Function = specs.Character.Function,
                     Bio = specs.Character.Bio,
                     Image = specs.TechSpecs.Image,
+                    Crop = specs.TechSpecs.Crop,
                     Strength = specs.TechSpecs.Strength,
                     Intelligence = specs.TechSpecs.Intelligence,
                     Speed = specs.TechSpecs.Speed,
@@ -76,6 +77,7 @@ namespace TransformersWebApp.Areas.TechSpecs.Pages
             public string Function { get; set; }
             public string Bio { get; set; }
             public string Image { get; set; }
+            public string Crop { get; set; }
             public float Strength { get; set; }
             public float Intelligence { get; set; }
             public float Speed { get; set; }

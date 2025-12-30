@@ -5,152 +5,539 @@
 }
 
 <link href="http://fonts.cdnfonts.com/css/seven-segment" rel="stylesheet">
-<div>
-    <table>
-        <colgroup>
-            <col style="width: 80px" />
-            <col style="width: 80px" />
-            <col style="width: 80px" />
-            <col style="width: 80px" />
-            <col style="width: 80px" />
-        </colgroup>
-        <tr>
-            <td class="background-main" rowspan="16" colspan="4">
-                <img class="image-main" src="/images/TechSpecs/@Model.Character.Image"/>
-            </td>
-            <td class="background-main">
-                <div class="text-main">STRENGTH</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-spec">
-                <div class="text-spec">@Model.PrintStat(Model.Character.Strength)</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-main">
-                <div class="text-main">INTELLIGENCE</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-spec">
-                <div class="text-spec">@Model.PrintStat(Model.Character.Intelligence)</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-main">
-                <div class="text-main">SPEED</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-spec">
-                <div class="text-spec">@Model.PrintStat(Model.Character.Speed)</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-main">
-                <div class="text-main">ENDURANCE</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-spec">
-                <div class="text-spec">@Model.PrintStat(Model.Character.Endurance)</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-main">
-                <div class="text-main">RANK</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-spec">
-                <div class="text-spec">@Model.PrintStat(Model.Character.Rank)</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-main">
-                <div class="text-main">COURAGE</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-spec">
-                <div class="text-spec">@Model.PrintStat(Model.Character.Courage)</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-main">
-                <div class="text-main">FIREPOWER</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-spec">
-                <div class="text-spec">@Model.PrintStat(Model.Character.Firepower)</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-main">
-                <div class="text-main">SKILL</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-spec">
-                <div class="text-spec">@Model.PrintStat(Model.Character.Skill)</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-main" colspan="5" height="10"></td>
-        </tr>
-        <tr>
-            <td class="separator-@Model.Character.Faction.ToLower()" colspan="5" height="10"></td>
-        </tr>
-        <tr>
-            <td class="background-@Model.Character.Faction.ToLower()" rowspan="3" style="max-width: 100px;">
-                <img class="img-logo" height="64" src="@Model.Character.Logo" />
-            </td>
-            <td class="background-@Model.Character.Faction.ToLower()" colspan="4">
-                <div class="text-@Model.Character.Faction.ToLower() text-faction">@Model.Character.Faction.ToUpper()</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-@Model.Character.Faction.ToLower()" colspan="4">
-                <div class="text-name">@Model.Character.Name.ToUpper()</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-@Model.Character.Faction.ToLower()" colspan="4">
-                <div class="text-normal">FUNCTION: @Model.Character.Function.ToUpper()</div>
-            </td>
-        </tr>
-        <tr>
-            <td class="background-@Model.Character.Faction.ToLower()" colspan="5">
-                <div class="text-normal">@Model.Character.Bio</div>
-            </td>
-        </tr>
-    </table>
+<div class="row">
+    <div class="col-12">
+
+        <table class="table-g1">
+            <colgroup>
+                <col style="width: 260px" />
+                <col style="width: 640px" />
+                <col style="width: 80px" />
+                <col style="width: 100px" />
+                <col style="width: 50px" />
+                <col style="width: 90px" />
+                <col style="width: 50px" />
+                <col style="width: 80px" />
+                <col style="width: 90px" />
+                <col style="width: 50px" />
+                <col style="width: 20px" />
+            </colgroup>
+            <tr>
+                <td class="background-@Model.Character.Faction.ToLower()-g1 border-black">
+                    <div class="text-bold">@Model.Character.Faction.ToUpper()</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1 border-black">
+                    <div class="text-bold">@Model.Character.Name.ToUpper()</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1">
+                    <div class="text-normal">STRENGTH</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1">
+                    <div class="text-normal">INTELLIGENCE</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1">
+                    <div class="text-normal">SPEED</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1">
+                    <div class="text-normal">ENDURANCE</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1">
+                    <div class="text-normal">RANK</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1">
+                    <div class="text-normal">COURAGE</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1">
+                    <div class="text-normal">FIREPOWER</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1">
+                    <div class="text-normal">SKILL</div>
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-g1 border-black"></td>
+            </tr>
+            <tr class="row-g1">
+                <td class="background-main border-black" rowspan="22">
+                    <img class="image-main-g1" src="/images/TechSpecs/@Model.Character.Image" />
+                </td>
+                <td class="background-main" rowspan="2">
+                    <img height="20" src="@Model.Character.Logo" />
+                </td>
+                <td class="background-main border-black" rowspan="22" colspan="8" style="overflow: hidden;">
+                    <canvas id="canvas-g1" width="590" height="308" style="margin-bottom: -10px;"></canvas>
+                </td>
+                <td class="background-main"></td>
+            </tr>
+            <tr class="row-g1">
+                <td class="background-main" rowspan="2">
+                    <div class="text-spec-g1">10</div>
+                </td>
+            </tr>
+            <tr class="row-g1">
+                <td class="background-main" rowspan="2">
+                    <div class="text-normal">FUNCTION: @Model.Character.Function.ToUpper()</div>
+                </td>
+            </tr>
+            <tr class="row-g1">
+                <td class="background-main" rowspan="2">
+                    <div class="text-spec-g1">9</div>
+                </td>
+            </tr>
+            <tr class="row-g1" style="vertical-align: top;">
+                <td class="background-main" rowspan="18">
+                    <div class="text-normal">@Model.Character.Bio</div>
+                </td>
+            </tr>
+            @for (int i = 8; i > 0; i--)
+            {
+                <tr class="row-g1">
+                    <td class="background-main" rowspan="2">
+                        <div class="text-spec-g1">@i</div>
+                    </td>
+                </tr>
+                <tr class="row-g1"></tr>
+            }
+            <tr class="row-g1">
+                <td class="background-main"></td>
+            </tr>
+        </table>
+    </div>
 </div>
+<br />
+<div class="row">
+    <div class="col-6">
+        <table class="table-g2">
+            <colgroup>
+                @for (int i = 0; i < 25; i++)
+                {
+                    <col style="width: 16px" />
+                }
+            </colgroup>
+            <tr>
+                <td class="background-main" colspan="25" height="16"></td>
+            </tr>
+            <tr>
+                <td class="background-main" rowspan="6"></td>
+                <td class="background-main" rowspan="5" colspan="10">
+                    <div class="image-main-g2">
+                        <img src="/images/TechSpecs/@Model.Character.Image" style="margin: @Model.Character.Crop auto;" />
+                    </div>
+                </td>
+                <td class="background-main" colspan="14">
+                    <img class="img-logo" height="64" src="@Model.Character.Logo" />
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main" colspan="14">
+                    <div class="text-normal">@Model.Character.Faction.ToUpper()</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main" colspan="14">
+                    <div class="text-name text-@Model.Character.Faction.ToLower()">@Model.Character.Name.ToUpper()</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main" colspan="14">
+                    <div class="text-normal">FUNCTION:</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main" colspan="14">
+                    <div class="text-function">@Model.Character.Function.ToUpper()</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main" colspan="24">
+                    <div class="text-normal">@Model.Character.Bio</div>
+                </td>
+            </tr>
+            <tr class="background-red border-black">
+                <td class="border-black" colspan="5"></td>
+                @for (int i = 1; i <= 10; i++)
+                {
+                    <td colspan="2"><div class="text-spec-g2">@i</div></td>
+                }
+            </tr>
+            <tr>
+                <td class="background-yellow border-black text-main-g2" colspan="5">
+                    STRENGTH
+                </td>
+                @for (float i = 0.5f; i <= 10; i += 0.5f)
+                {
+                    <td class="@(Model.Character.Strength >=  i ? "background-red " : "background-yellow ")border-black"></td>
+                }
+            </tr>
+            <tr>
+                <td class="background-yellow border-black text-main-g2" colspan="5">
+                    INTELLIGENCE
+                </td>
+                @for (float i = 0.5f; i <= 10; i += 0.5f)
+                {
+                    <td class="@(Model.Character.Intelligence >=  i ? "background-red " : "background-yellow ")border-black"></td>
+                }
+            </tr>
+            <tr>
+                <td class="background-yellow border-black text-main-g2" colspan="5">
+                    SPEED
+                </td>
+                @for (float i = 0.5f; i <= 10; i += 0.5f)
+                {
+                    <td class="@(Model.Character.Speed >=  i ? "background-red " : "background-yellow ")border-black"></td>
+                }
+            </tr>
+            <tr>
+                <td class="background-yellow border-black text-main-g2" colspan="5">
+                    ENDURANCE
+                </td>
+                @for (float i = 0.5f; i <= 10; i += 0.5f)
+                {
+                    <td class="@(Model.Character.Endurance >=  i ? "background-red " : "background-yellow ")border-black"></td>
+                }
+            </tr>
+            <tr>
+                <td class="background-yellow border-black text-main-g2" colspan="5">
+                    RANK
+                </td>
+                @for (float i = 0.5f; i <= 10; i += 0.5f)
+                {
+                    <td class="@(Model.Character.Rank >=  i ? "background-red " : "background-yellow ")border-black"></td>
+                }
+            </tr>
+            <tr>
+                <td class="background-yellow border-black text-main-g2" colspan="5">
+                    COURAGE
+                </td>
+                @for (float i = 0.5f; i <= 10; i += 0.5f)
+                {
+                    <td class="@(Model.Character.Courage >=  i ? "background-red " : "background-yellow ")border-black"></td>
+                }
+            </tr>
+            <tr>
+                <td class="background-yellow border-black text-main-g2" colspan="5">
+                    FIREPOWER
+                </td>
+                @for (float i = 0.5f; i <= 10; i += 0.5f)
+                {
+                    <td class="@(Model.Character.Firepower >=  i ? "background-red " : "background-yellow ")border-black"></td>
+                }
+            </tr>
+            <tr>
+                <td class="background-yellow border-black text-main-g2" colspan="5">
+                    SKILL
+                </td>
+                @for (float i = 0.5f; i <= 10; i += 0.5f)
+                {
+                    <td class="@(Model.Character.Skill >=  i ? "background-red " : "background-yellow ")border-black"></td>
+                }
+            </tr>
+        </table>
+    </div>
+    <div class="col-6">
+        <table class="table-bw">
+            <colgroup>
+                @for (int i = 0; i < 5; i++)
+                {
+                    <col style="width: 80px" />
+                }
+            </colgroup>
+            <tr>
+                <td class="background-main-bw" rowspan="16" colspan="4">
+                    <img class="image-main-bw" src="/images/TechSpecs/@Model.Character.Image" />
+                </td>
+                <td class="background-main-bw">
+                    <div class="text-main-bw">STRENGTH</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-spec">
+                    <div class="text-spec-bw">@Model.PrintStat(Model.Character.Strength)</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main-bw">
+                    <div class="text-main-bw">INTELLIGENCE</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-spec">
+                    <div class="text-spec-bw">@Model.PrintStat(Model.Character.Intelligence)</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main-bw">
+                    <div class="text-main-bw">SPEED</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-spec">
+                    <div class="text-spec-bw">@Model.PrintStat(Model.Character.Speed)</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main-bw">
+                    <div class="text-main-bw">ENDURANCE</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-spec">
+                    <div class="text-spec-bw">@Model.PrintStat(Model.Character.Endurance)</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main-bw">
+                    <div class="text-main-bw">RANK</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-spec">
+                    <div class="text-spec-bw">@Model.PrintStat(Model.Character.Rank)</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main-bw">
+                    <div class="text-main-bw">COURAGE</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-spec">
+                    <div class="text-spec-bw">@Model.PrintStat(Model.Character.Courage)</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main-bw">
+                    <div class="text-main-bw">FIREPOWER</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-spec">
+                    <div class="text-spec-bw">@Model.PrintStat(Model.Character.Firepower)</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main-bw">
+                    <div class="text-main-bw">SKILL</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-spec">
+                    <div class="text-spec-bw">@Model.PrintStat(Model.Character.Skill)</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-main-bw" colspan="5" height="10"></td>
+            </tr>
+            <tr>
+                <td class="separator-@Model.Character.Faction.ToLower()" colspan="5" height="10"></td>
+            </tr>
+            <tr>
+                <td class="background-@Model.Character.Faction.ToLower()-bw" rowspan="3" style="max-width: 100px;">
+                    <img class="img-logo" height="64" src="@Model.Character.Logo" />
+                </td>
+                <td class="background-@Model.Character.Faction.ToLower()-bw" colspan="4">
+                    <div class="text-@Model.Character.Faction.ToLower() text-faction">@Model.Character.Faction.ToUpper()</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-@Model.Character.Faction.ToLower()-bw" colspan="4">
+                    <div class="text-name text-black">@Model.Character.Name.ToUpper()</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-@Model.Character.Faction.ToLower()-bw" colspan="4">
+                    <div class="text-normal">FUNCTION: @Model.Character.Function.ToUpper()</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="background-@Model.Character.Faction.ToLower()-bw" colspan="5">
+                    <div class="text-normal">@Model.Character.Bio</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var ctx = $("#canvas-g1")[0].getContext("2d");
+        var str = 33;
+        var int = 120
+        var spd = 196
+        var end = 266
+        var rnk = 336
+        var crg = 398
+        var fpw = 480
+        var skl = 554
+        ctx.beginPath();
+        ctx.lineWidth = 1;
+        for(let i = 1; i <= 10; i++)
+        {
+            line(0, i * 28, 600, i * 28);
+        }
+        line(str + (int - str) / 3, 0, str + (int - str) / 3, 310);
+        line(int - (int - str) / 3, 0, int - (int - str) / 3, 310);
+        line(int + (spd - int) / 3, 0, int + (spd - int) / 3, 310);
+        line(spd - (spd - int) / 3, 0, spd - (spd - int) / 3, 310);
+        line(spd + (end - spd) / 3, 0, spd + (end - spd) / 3, 310);
+        line(end - (end - spd) / 3, 0, end - (end - spd) / 3, 310);
+        line(end + (rnk - end) / 3, 0, end + (rnk - end) / 3, 310);
+        line(rnk - (rnk - end) / 3, 0, rnk - (rnk - end) / 3, 310);
+        line(rnk + (crg - rnk) / 3, 0, rnk + (crg - rnk) / 3, 310);
+        line(crg - (crg - rnk) / 3, 0, crg - (crg - rnk) / 3, 310);
+        line(crg + (fpw - crg) / 3, 0, crg + (fpw - crg) / 3, 310);
+        line(fpw - (fpw - crg) / 3, 0, fpw - (fpw - crg) / 3, 310);
+        line(fpw + (skl - fpw) / 3, 0, fpw + (skl - fpw) / 3, 310);
+        line(skl - (skl - fpw) / 3, 0, skl - (skl - fpw) / 3, 310);
+        ctx.beginPath();
+        ctx.lineWidth = 3;
+        line(str, 0, str, 310);
+        line(int, 0, int, 310);
+        line(spd, 0, spd, 310);
+        line(end, 0, end, 310);
+        line(rnk, 0, rnk, 310);
+        line(crg, 0, crg, 310);
+        line(fpw, 0, fpw, 310);
+        line(skl, 0, skl, 310);
+        ctx.beginPath();
+        ctx.strokeStyle = "blue";
+        var start = 308;
+        line(0, statToCoord(begPoint(@Model.Character.Strength)), str, statToCoord(@Model.Character.Strength));
+        line(str, statToCoord(@Model.Character.Strength), str + (int - str) / 3, statToCoord(midPoint(@Model.Character.Strength)));
+        line(str + (int - str) / 3, statToCoord(midPoint(@Model.Character.Strength)), int - (int - str) / 3, statToCoord(midPoint(@Model.Character.Intelligence)));
+        line(int - (int - str) / 3, statToCoord(midPoint(@Model.Character.Intelligence)), int, statToCoord(@Model.Character.Intelligence));
+        line(int, statToCoord(@Model.Character.Intelligence), int + (spd - int) / 3, statToCoord(midPoint(@Model.Character.Intelligence)));
+        line(int + (spd - int) / 3, statToCoord(midPoint(@Model.Character.Intelligence)), spd - (spd - int) / 3, statToCoord(midPoint(@Model.Character.Speed)));
+        line(spd - (spd - int) / 3, statToCoord(midPoint(@Model.Character.Speed)), spd, statToCoord(@Model.Character.Speed));
+        line(spd, statToCoord(@Model.Character.Speed), spd + (end - spd) / 3, statToCoord(midPoint(@Model.Character.Speed)));
+        line(spd + (end - spd) / 3, statToCoord(midPoint(@Model.Character.Speed)), end - (end - spd) / 3, statToCoord(midPoint(@Model.Character.Endurance)));
+        line(end - (end - spd) / 3, statToCoord(midPoint(@Model.Character.Endurance)), end, statToCoord(@Model.Character.Endurance));
+        line(end, statToCoord(@Model.Character.Endurance), end + (rnk - end) / 3, statToCoord(midPoint(@Model.Character.Endurance)));
+        line(end + (rnk - end) / 3, statToCoord(midPoint(@Model.Character.Endurance)), rnk - (rnk - end) / 3, statToCoord(midPoint(@Model.Character.Rank)));
+        line(rnk - (rnk - end) / 3, statToCoord(midPoint(@Model.Character.Rank)), rnk, statToCoord(@Model.Character.Rank));
+        line(rnk, statToCoord(@Model.Character.Rank), rnk + (crg - rnk) / 3, statToCoord(midPoint(@Model.Character.Rank)));
+        line(rnk + (crg - rnk) / 3, statToCoord(midPoint(@Model.Character.Rank)), crg - (crg - rnk) / 3, statToCoord(midPoint(@Model.Character.Courage)));
+        line(crg - (crg - rnk) / 3, statToCoord(midPoint(@Model.Character.Courage)), crg, statToCoord(@Model.Character.Courage));
+        line(crg, statToCoord(@Model.Character.Courage), crg + (fpw - crg) / 3, statToCoord(midPoint(@Model.Character.Courage)));
+        line(crg + (fpw - crg) / 3, statToCoord(midPoint(@Model.Character.Courage)), fpw - (fpw - crg) / 3, statToCoord(midPoint(@Model.Character.Firepower)));
+        line(fpw - (fpw - crg) / 3, statToCoord(midPoint(@Model.Character.Firepower)), fpw, statToCoord(@Model.Character.Firepower));
+        line(fpw, statToCoord(@Model.Character.Firepower), fpw + (skl - fpw) / 3, statToCoord(midPoint(@Model.Character.Firepower)));
+        line(fpw + (skl - fpw) / 3, statToCoord(midPoint(@Model.Character.Firepower)), skl - (skl - fpw) / 3, statToCoord(midPoint(@Model.Character.Skill)));
+        line(skl - (skl - fpw) / 3, statToCoord(midPoint(@Model.Character.Skill)), skl, statToCoord(@Model.Character.Skill));
+        line(skl, statToCoord(@Model.Character.Skill), 600, statToCoord(endPoint(@Model.Character.Skill)));
+
+        function line(x1, y1, x2, y2) {
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        }
+
+        function statToCoord(val) {
+            return start - val * 28;
+        }
+
+        function begPoint(val) {
+            if (val <= 1)
+                return 3;
+            else if (val < 3)
+                return 1;
+            else
+                return val - 2;
+        }
+
+        function midPoint(val) {
+            if (val < 5)
+                return val + 3
+            else
+                return val - 3;
+        }
+
+        function endPoint(val) {
+            if (val >= 10)
+                return 8;
+            else if (val > 8)
+                return 10;
+            else
+                return val + 2;
+        }
+    </script>
+}
 
 <style>
     @@import url('http://fonts.cdnfonts.com/css/seven-segment');
 
-    table {
+    .table-g1 {
+        border: solid 2px black;
+        border-collapse: collapse;
+        table-layout: fixed;
+        width: 1512px;
+        margin-left: -186px;
+    }
+
+    .table-g2 {
+        border: solid 5px red;
+        border-collapse: collapse;
+    }
+
+    .table-bw {
         border: solid 1px white;
         border-collapse: collapse;
     }
 
-    .image-main {
+    .border-black {
+        border: solid 2px black;
+        border-collapse: collapse;
+    }
+
+    .row-g1 {
+        height: 14px;
+    }
+
+    .image-main-g1 {
+        display: block;
+        margin: auto;
+        max-height: 300px
+    }
+
+    .image-main-g2 {
+        border: solid 5px red;
+        display: block;
+        margin: auto;
+        width: 150px;
+        height: 190px;
+        overflow: hidden;
+    }
+
+    .image-main-bw {
         border: solid 5px #52524a;
         border-radius: 10px;
         display: block;
         margin: auto;
     }
 
-    .text-main {
+    .text-main-g2 {
+        color: black;
+        font-size: 10pt;
+        text-align: left;
+    }
+
+    .text-main-bw {
         color: white;
         font-size: 10pt;
         text-align: center;
     }
 
-    .text-spec {
+    .text-spec-g1 {
+        color: black;
+        font-size: 10pt;
+        text-align: left;
+    }
+
+    .text-spec-g2 {
+        color: black;
+        font-size: 10pt;
+        text-align: right;
+    }
+
+    .text-spec-bw {
         color: black;
         font-family: 'Seven Segment', sans-serif;
         text-align: center;
@@ -168,10 +555,19 @@
     }
 
     .text-name {
-        color: black;
         font-weight: bold;
         font-size: 15pt;
-        margin: -10px 2px;
+        margin: -10px 2px auto;
+    }
+
+    .text-function {
+        color: black;
+        font-size: 10pt;
+        margin: -10px 2px auto;
+    }
+
+    .text-black {
+        color: black;
     }
 
     .text-normal {
@@ -182,7 +578,18 @@
         text-justify: inter-word;
     }
 
+    .text-bold {
+        color: black;
+        font-size: 10pt;
+        margin: 2px;
+        font-weight: bold;
+    }
+
     .background-main {
+        background-color: white;
+    }
+
+    .background-main-bw {
         background-color: black;
     }
 
@@ -191,6 +598,14 @@
         background-image: url(/images/TechSpecs/SpecBlock.png);
         background-repeat: no-repeat;
         background-position: center;
+    }
+
+    .background-red {
+        background-color: red;
+    }
+
+    .background-yellow {
+        background-color: yellow;
     }
 
     .separator-autobot {
@@ -213,23 +628,43 @@
         background-color: cornflowerblue;
     }
 
-    .background-autobot {
+    .background-autobot-g1 {
+        background-color: red;
+    }
+
+    .background-decepticon-g1 {
+        background-color: blueviolet;
+    }
+
+    .background-maximal-g1 {
+        background-color: lawngreen;
+    }
+
+    .background-predacon-g1 {
+        background-color: mediumpurple;
+    }
+
+    .background-blendtron-g1 {
+        background-color: cornflowerblue;
+    }
+
+    .background-autobot-bw {
         background-color: lime;
     }
 
-    .background-decepticon {
+    .background-decepticon-bw {
         background-color: goldenrod;
     }
 
-    .background-maximal {
+    .background-maximal-bw {
         background-color: fuchsia;
     }
 
-    .background-predacon {
+    .background-predacon-bw {
         background-color: burlywood;
     }
 
-    .background-blendtron {
+    .background-blendtron-bw {
         background-color: darksalmon;
     }
 </style>

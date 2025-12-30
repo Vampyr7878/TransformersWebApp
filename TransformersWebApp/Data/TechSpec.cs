@@ -7,6 +7,7 @@ namespace TransformersWebApp.Data
     {
         public int ID { get; set; }
         public string Image { get; set; }
+        public string Crop { get; set; }
         public float Strength { get; set; }
         public float Intelligence { get; set; }
         public float Speed { get; set; }
