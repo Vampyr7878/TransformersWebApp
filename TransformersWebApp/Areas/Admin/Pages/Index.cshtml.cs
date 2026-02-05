@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace TransformersWebApp.Areas.Admin.Pages
 {
-    public class IndexModel : PageModel
+    public class IndexModel() : PageModel
     {
         public bool UserLogged { get; private set; }
 

@@ -27,6 +27,8 @@ namespace TransformersWebApp.Areas.Collection.Pages
         public List<Figure> Figures { get; set; }
         public List<Faction> Factions { get; set; }
         public List<Toyline> Toylines { get; set; }
+        public List<Mode> Modes { get; set; }
+        public List<List<int>> FigureModes { get; set; }
         public Dictionary<int, Picture> Pictures { get; set; }
         public int Count { get; set; }
         public int OnlyNormal { get; set; }
@@ -44,6 +46,8 @@ namespace TransformersWebApp.Areas.Collection.Pages
             Newest = db.Figures.Max(f => f.Year);
             Factions = db.Factions.ToList();
             Toylines = db.Toylines.ToList();
+            Modes = db.Modes.ToList();
+            FigureModes = db.FigureModes.OrderBy(f => f.Figure).GroupBy(f => f.Figure).Select(g => g.OrderBy(m => m.ID).Select(m => m.Mode).ToList()).ToList();
             Name = string.IsNullOrEmpty(name) ? string.Empty : name;
             Faction = string.IsNullOrEmpty(faction) ? "any" : faction;
             YearFrom = yearfrom == null ? Oldest : yearfrom.Value;

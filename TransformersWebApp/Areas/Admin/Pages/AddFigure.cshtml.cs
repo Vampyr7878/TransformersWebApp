@@ -6,7 +6,7 @@ using TransformersWebApp.Data;
 
 namespace TransformersWebApp.Areas.Admin.Pages
 {
-    public class CollectionModel(AppDbContext db) : PageModel
+    public class AddFigureModel(AppDbContext db) : PageModel
     {
         private readonly AppDbContext db = db;
 

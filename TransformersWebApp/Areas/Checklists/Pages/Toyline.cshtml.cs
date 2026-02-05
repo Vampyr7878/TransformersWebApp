@@ -28,7 +28,8 @@ namespace TransformersWebApp.Areas.Checklists.Pages
                     return NotFound();
                 }
                 Groups = db.Groups.ToList();
-                Checklist = db.Checklists.Where(c => c.Toyline == id.Value).GroupBy(c => c.Group).Select(group => group.ToList()).ToList().OrderBy(c => c[0].ID).ToList();
+                Checklist = db.Checklists.Where(c => c.Toyline == id.Value).GroupBy(c => c.Group).Select(group => group.OrderBy(c => c.ID)
+                    .ToList()).ToList().OrderBy(c => c[0].ID).ToList();
                 StringBuilder meta = new();
                 meta.Append($"<meta property=\"og:title\" content=\"{Toyline.Name}\" />{Environment.NewLine}");
                 meta.Append($"<meta property=\"og:description\" content=\"My Transformers Collection\" />{Environment.NewLine}");

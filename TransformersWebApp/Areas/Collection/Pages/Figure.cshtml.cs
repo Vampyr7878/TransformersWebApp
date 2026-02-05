@@ -31,6 +31,8 @@ namespace TransformersWebApp.Areas.Collection.Pages
                 {
                     return NotFound();
                 }
+                var modes = db.FigureModes.Join(db.Modes, f => f.Mode, m => m.ID, (f, m) => new { f.ID, f.Figure, m.Name })
+                    .Where(f => f.Figure == id.Value).OrderBy(f => f.ID).Select(f => f.Name);
                 Accessories = db.Accessories.Where(a => a.Figure == id.Value).ToList();
                 Pictures = db.Pictures.Where(p => p.Figure == id.Value && p.Description != "Face").ToList();
                 Figure = new FigureDetails
@@ -38,6 +40,7 @@ namespace TransformersWebApp.Areas.Collection.Pages
                     ID = details.ID,
                     Name = details.Figure.Name,
                     Subname = details.Figure.Subname,
+                    Modes = modes.ToList(),
                     Faction = details.Faction.Name,
                     Logo = details.Faction.Logo,
                     Toyline = details.Toyline.Name,
@@ -77,6 +80,7 @@ namespace TransformersWebApp.Areas.Collection.Pages
             public int ID { get; set; }
             public string Name { get; set; }
             public string Subname { get; set; }
+            public List<string> Modes { get; set; }
             public string Faction { get; set; }
             public string Logo { get; set; }
             public string Toyline { get; set; }

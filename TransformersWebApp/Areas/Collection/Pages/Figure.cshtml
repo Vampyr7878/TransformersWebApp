@@ -9,8 +9,8 @@
         <div class="row">
             <table style="width: 100%">
                 <colgroup>
-                    <col style="width: 10%" />
-                    <col style="width: 10%" />
+                    <col style="width: 5%" />
+                    <col style="width: 15%" />
                     <col style="width: 10%" />
                     <col style="width: 10%" />
                     <col style="width: 10%" />
@@ -21,15 +21,21 @@
                     <col style="width: 10%" />
                 </colgroup>
                 <tr>
+                    <td rowspan="3">
+                        @foreach (var mode in Model.Figure.Modes)
+                        {
+                            <img class="modeicon" src="~/images/Modes/@(mode).svg"/>
+                        }
+                    </td>
                     <td colspan="2" rowspan="3">
                         <img src="@Model.Figure.Logo" />
                     </td>
-                    <td colspan="8">
+                    <td colspan="7">
                         <div class="text-faction text-@Model.Figure.Faction.ToLower()">@Model.Figure.Faction</div>
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="8">
+                    <td colspan="7">
                         <div class="text-name text-@Model.Figure.Faction.ToLower()">@Model.Figure.Name</div>
                     </td>
                 </tr>
@@ -37,7 +43,7 @@
                     <td colspan="3">
                         <div class="text-normal text-@Model.Figure.Faction.ToLower()">@Model.Figure.Subname</div>
                     </td>
-                    <td colspan="4">
+                    <td colspan="3">
                         <div class="text-normal text-right">@Model.Figure.Toyline</div>
                     </td>
                     <td>
@@ -228,6 +234,11 @@
 
     .text-normal {
         font-size: 20pt;
+    }
+
+    .modeicon {
+        width: 40px;
+        height: 40px;
     }
 </style>
 

@@ -138,6 +138,10 @@
                             <tr>
                                 <td colspan="5" style="padding: 5%">
                                     <img src="@Model.GetImage(figure.ID)" style="width: 100%" />
+                                    @for (int i = 0; i < Model.FigureModes[figure.ID - 1].Count; i++)
+                                    {
+                                        <img class="modeicon" src="/images/Modes/@(Model.Modes[Model.FigureModes[figure.ID - 1][i] - 1].Name).svg" style="top: @(20 + 40 * i)px;"/>
+                                    }
                                 </td>
                             </tr>
                             <tr>
@@ -459,6 +463,13 @@
 
     .text-toyline {
         margin-right: -50px;
+    }
+
+    .modeicon {
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        left: 35px;
     }
 
     .tab-button-active {

@@ -1,13 +1,24 @@
 ﻿@page
-@model TransformersWebApp.Areas.Admin.Pages.CollectionModel
+@model TransformersWebApp.Areas.Admin.Pages.EditFigureModel
 @{
-    ViewData["Title"] = "Add Figure to Collection";
+    ViewData["Title"] = "Edit Figure in Collection";
 }
 
 <div>
     @if (Model.UserLogged)
     {
         <form>
+            <div class="row">
+                <div class="col" style="margin-bottom: 15px">
+                    <select id="figure" style="width: 100%">
+                        <option value="none">None</option>
+                        @foreach (var figure in Model.Figures)
+                        {
+                            <option value="@figure.ID">@($"{Model.Toylines[figure.Toyline - 1].Name}-{figure.Name}")"</option>
+                        }
+                    </select>
+                </div>
+            </div>
             <div class="row">
                 <div class="col-1 label">
                     <label for="faction">Faction:</label>
@@ -123,7 +134,7 @@
             <br />
             <div class="row">
                 <div class="col-4">
-                    <input id="submit" type="button" value="Add" />
+                    <input id="submit" type="button" value="Save" />
                 </div>
             </div>
         </form>
@@ -151,12 +162,17 @@
 
 @section Scripts {
     <script>
+        $("#figure").on("change", ChangeFigure);
         $("#face").on("dragover", ImgDragOver);
         $("#face").on("dragleave", ImgDragLeave);
         $("#face").on("drop", ImgDrop);
         $("#add").on("keydown", AddImage);
         $("#acc").on("keydown", AddImage);
         $("#submit").on("click", UploadImage);
+        $("#figure").val("none")
+        function ChangeFigure(e) {
+            let id = $(e.target).val()
+        }
         function AddImage(e) {
             if (e.key == "Enter") {
                 let id = $(e.target).val().replace(/\s+/g, '')

@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace TransformersWebApp.Data
+﻿namespace TransformersWebApp.Data
 {
     public enum FigureType
     {
