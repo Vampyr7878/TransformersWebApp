@@ -74,7 +74,7 @@
         </div>
         <br />
         <div class="row">
-            <div class="text-normal">@(Model.Accessories.Count > 0 ? "Accessories:" : "")</div>
+            <div class="text-normal">@(Model.Accessories.Count > 0 ? Model.Figure.Type == Data.FigureType.Combienr ? "Members:" : "Accessories:" : "")</div>
         </div>
         <br />
         <div class="row">

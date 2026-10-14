@@ -44,7 +44,8 @@ namespace TransformersWebApp.Areas.Collection.Pages
                     Faction = details.Faction.Name,
                     Logo = details.Faction.Logo,
                     Toyline = details.Toyline.Name,
-                    Year = details.Figure.Year
+                    Year = details.Figure.Year,
+                    Type = details.Figure.Type
                 };
                 StringBuilder meta = new();
                 meta.Append($"<meta property=\"og:title\" content=\"{Figure.Name}\" />{Environment.NewLine}");
@@ -85,6 +86,7 @@ namespace TransformersWebApp.Areas.Collection.Pages
             public string Logo { get; set; }
             public string Toyline { get; set; }
             public int Year { get; set; }
+            public FigureType Type {get;set;}
         }
     }
 }
